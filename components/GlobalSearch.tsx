@@ -91,7 +91,15 @@ export default function GlobalSearch() {
   return (
     <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
       {/* Search Bar Input Panel */}
-      <form onSubmit={handleSearch} className="w-full max-w-2xl mx-auto relative group mb-8">
+      <form
+        onSubmit={handleSearch}
+        className="w-full max-w-2xl mx-auto relative group mb-8"
+        {...({
+          toolname: 'search_electronics_knowledge',
+          tooldescription:
+            'Search Electronics Gyan engineering components, circuits, STM32 registers, and Arduino pinouts.',
+        } as Record<string, string>)}
+      >
         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
           {isLoading ? (
             <Loader2 className="h-5 w-5 text-brand animate-spin" />
@@ -102,6 +110,7 @@ export default function GlobalSearch() {
         
         <input
           type="text"
+          name="query"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="block w-full pl-11 pr-24 py-3 sm:py-4 bg-panel border-2 border-panel-border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all shadow-lg text-sm sm:text-base"

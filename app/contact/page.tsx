@@ -155,7 +155,11 @@ export default function ContactPage() {
             </div>
             <div>
               <h3 className="text-lg font-bold text-white mb-1">Email</h3>
-              <p className="text-gray-400">infoelectronics.gyan@gmail.com</p>
+              <p className="text-gray-400">
+                <a href="mailto:infoelectronics.gyan@gmail.com" className="hover:text-brand transition-colors">
+                  infoelectronics.gyan@gmail.com
+                </a>
+              </p>
             </div>
           </div>
         </div>
@@ -233,7 +237,16 @@ export default function ContactPage() {
                   </ol>
                 </div>
               )}
-              <form onSubmit={handleSubmit} className="space-y-6" id="contact-form-element">
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-6"
+                id="contact-form-element"
+                {...({
+                  toolname: 'submit_engineering_inquiry',
+                  tooldescription:
+                    'Submit an engineering project question, component inquiry, or partnership message to Electronics Gyan.',
+                } as Record<string, string>)}
+              >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label htmlFor="firstName" className="text-sm font-medium text-gray-300">First Name</label>

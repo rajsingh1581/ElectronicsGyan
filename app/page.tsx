@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Microchip, Cpu, Code2, PenTool } from 'lucide-react';
@@ -5,6 +6,15 @@ import Logo from '@/components/Logo';
 import AiChatBot from '@/components/AiChatBot';
 import ProjectSlideshow from '@/components/ProjectSlideshow';
 import GlobalSearch from '@/components/GlobalSearch';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+    types: {
+      'text/markdown': '/api/markdown?path=/',
+    },
+  },
+};
 
 export default function Home() {
   return (
