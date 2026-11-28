@@ -40,6 +40,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { getTrackTopicsCatalog, CatalogChapter, CatalogTopic } from '@/lib/catalogGenerators';
 import { generateDynamicLesson } from '@/lib/lessonGenerator';
 
@@ -373,14 +374,14 @@ export default function CourseTrackViewer({ track, title, badge, colorName }: Co
                   {badge}
                 </span>
                 <span className="text-xs text-gray-400 flex items-center gap-1">
-                  <Flame className="w-3.5 h-3.5 text-orange-500 animate-pulse" /> Over 1,000 Topics Ready
+                  <Flame className="w-3.5 h-3.5 text-orange-500 animate-pulse" /> {totalTopicsCount} Curated Topics Ready
                 </span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white tracking-tight mb-4">
-                {title} <span className={cls.text}>Full Masterclass Syllabus</span>
+                {title} <span className={cls.text}>Masterclass Syllabus</span>
               </h1>
               <p className="text-gray-400 text-base max-w-3xl leading-relaxed">
-                Study our exhaustive dynamic curriculum of 1,025 modules. View diagnostic execution traces, complete knowledge validation quizzes, consult with your AI Tutor, and track study milestones on-the-fly!
+                Study our curated {catalog.length}-chapter, {totalTopicsCount}-topic curriculum where every single lesson features unique architecture deep dives, runnable code, trace simulations, interactive visualizers, and knowledge quizzes.
               </p>
             </div>
             
@@ -414,7 +415,7 @@ export default function CourseTrackViewer({ track, title, badge, colorName }: Co
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-400" />
                 <input 
                   type="text" 
-                  placeholder={`Search 1,000+ ${title} topics...`}
+                  placeholder={`Search ${totalTopicsCount} ${title} topics...`}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full bg-background border border-panel-border rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gray-400 focus:ring-1 focus:ring-gray-400 transition-all"
@@ -433,7 +434,7 @@ export default function CourseTrackViewer({ track, title, badge, colorName }: Co
                 <h3 className="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center gap-1.5 font-mono">
                   <BookOpen className={`w-4 h-4 ${cls.text}`} /> Curriculum Directory
                 </h3>
-                <span className="text-[10px] bg-panel border border-panel-border text-gray-400 px-2 py-0.5 rounded font-mono">25 Chapters</span>
+                <span className="text-[10px] bg-panel border border-panel-border text-gray-400 px-2 py-0.5 rounded font-mono">{catalog.length} Chapters</span>
               </div>
 
               <div className="divide-y divide-panel-border/30">
@@ -562,13 +563,48 @@ export default function CourseTrackViewer({ track, title, badge, colorName }: Co
                           <div>
                             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400">Interactive Syllabus Guide</span>
                             <p className="text-[11px] text-gray-300 leading-normal mt-0.5 font-sans">
-                              Study the theory below. Adjust parameters on the **Interactive Visualization Panel** to the right to see the core concepts behave in real-time.
+                              Study the theory below. Adjust parameters on the <strong className="text-white">Interactive Visualization Panel</strong> to the right to see the core concepts behave in real-time.
                             </p>
                           </div>
                         </div>
                         
-                        <div className="wordpress-body">
-                          <ReactMarkdown>{activeLesson.theory}</ReactMarkdown>
+                        <div className="wordpress-body space-y-4 text-sm text-gray-300 leading-relaxed">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                            components={{
+                              h2: ({ children }) => <h2 className="text-lg font-extrabold text-white border-b border-panel-border/40 pb-2 mt-6 mb-3">{children}</h2>,
+                              h3: ({ children }) => <h3 className="text-base font-bold text-white mt-5 mb-2">{children}</h3>,
+                              h4: ({ children }) => <h4 className={`text-sm font-bold ${cls.text} mt-4 mb-2`}>{children}</h4>,
+                              p: ({ children }) => <p className="text-xs sm:text-[13px] text-gray-300 leading-relaxed mb-3">{children}</p>,
+                              ul: ({ children }) => <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-[13px] text-gray-300 mb-3">{children}</ul>,
+                              ol: ({ children }) => <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-[13px] text-gray-300 mb-3">{children}</ol>,
+                              li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+                              strong: ({ children }) => <strong className="font-bold text-white">{children}</strong>,
+                              blockquote: ({ children }) => (
+                                <blockquote className={`border-l-2 ${cls.border} bg-background/40 rounded-r-lg px-4 py-2.5 my-3 text-xs text-gray-300 italic`}>
+                                  {children}
+                                </blockquote>
+                              ),
+                              table: ({ children }) => (
+                                <div className="overflow-x-auto my-4 rounded-xl border border-panel-border/60">
+                                  <table className="w-full text-left border-collapse text-[11px] sm:text-xs">{children}</table>
+                                </div>
+                              ),
+                              thead: ({ children }) => <thead className="bg-background/80 text-gray-200 uppercase text-[10px] tracking-wider">{children}</thead>,
+                              th: ({ children }) => <th className="px-3 py-2 border-b border-panel-border/60 font-bold">{children}</th>,
+                              td: ({ children }) => <td className="px-3 py-2 border-b border-panel-border/30 text-gray-300 align-top">{children}</td>,
+                              code: ({ className, children }) => {
+                                const isBlock = Boolean(className);
+                                return isBlock ? (
+                                  <code className="block bg-background/80 border border-panel-border/50 rounded-lg p-3 font-mono text-[11px] text-amber-100 overflow-x-auto my-2">{children}</code>
+                                ) : (
+                                  <code className="bg-background/80 border border-panel-border/40 px-1.5 py-0.5 rounded font-mono text-[11px] text-amber-200">{children}</code>
+                                );
+                              }
+                            }}
+                          >
+                            {activeLesson.theory}
+                          </ReactMarkdown>
                         </div>
                       </div>
 
@@ -588,7 +624,7 @@ export default function CourseTrackViewer({ track, title, badge, colorName }: Co
                           {track === 'rtos' && (
                             <div className="space-y-4">
                               <p className="text-[11px] text-gray-400 leading-normal">
-                                Adjust priority levels below and toggle **Priority Inheritance** to see how the Scheduler allocates CPU cycles dynamically.
+                                Adjust priority levels below and toggle <strong className="text-white">Priority Inheritance</strong> to see how the Scheduler allocates CPU cycles dynamically.
                               </p>
                               
                               <div className="space-y-3 bg-panel/30 p-3.5 border border-panel-border/40 rounded-lg">
@@ -738,7 +774,7 @@ export default function CourseTrackViewer({ track, title, badge, colorName }: Co
                           {track === 'stm32' && (
                             <div className="space-y-4">
                               <p className="text-[11px] text-gray-400 leading-normal">
-                                Click register bits to write logical flags inside the **GPIOB_ODR Output Data Register** and see Pin 13 LED output.
+                                Click register bits to write logical flags inside the <strong className="text-white">GPIOB_ODR Output Data Register</strong> and see Pin 13 LED output.
                               </p>
 
                               <div className="space-y-2">
@@ -773,7 +809,7 @@ export default function CourseTrackViewer({ track, title, badge, colorName }: Co
                           {track === 'arduino' && (
                             <div className="space-y-4">
                               <p className="text-[11px] text-gray-400 leading-normal">
-                                Adjust high-frequency **PWM Timer Prescaler** and **Duty Cycle** parameters to see the simulated pulse wave on our virtual oscilloscope.
+                                Adjust high-frequency <strong className="text-white">PWM Timer Prescaler</strong> and <strong className="text-white">Duty Cycle</strong> parameters to see the simulated pulse wave on our virtual oscilloscope.
                               </p>
 
                               <div className="bg-panel/30 border border-panel-border/40 p-4 rounded-lg space-y-4">
@@ -834,7 +870,7 @@ export default function CourseTrackViewer({ track, title, badge, colorName }: Co
                           {track === 'raspberry-pi' && (
                             <div className="space-y-4">
                               <p className="text-[11px] text-gray-400 leading-normal">
-                                Send integers over the **RP2040 Inter-Core Mailbox Queue** and watch secondary Core 1 process it instantly.
+                                Send integers over the <strong className="text-white">RP2040 Inter-Core Mailbox Queue</strong> and watch secondary Core 1 process it instantly.
                               </p>
 
                               <div className="bg-panel/30 border border-panel-border/40 p-3.5 rounded-lg space-y-3.5">
@@ -1309,29 +1345,36 @@ export default function CourseTrackViewer({ track, title, badge, colorName }: Co
 
       {/* Structured syllabus curriculum details tracker summary */}
       <section id="syllabus-summary-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-panel-border/30">
-        <h3 className="text-lg font-bold font-heading text-white mb-6">Complete Course Structure (25 Chapters)</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 bg-panel border border-panel-border rounded-2xl shadow-sm">
-            <span className={`text-xs font-bold ${cls.text} font-mono`}>Chapters 1 - 8</span>
-            <h4 className="text-sm font-bold text-white mt-1 mb-2">Foundational Core & Basics</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Explore syntax layouts, registers, thread properties, structures, scopes, variables declarations, non-volatile sectors, and execution flow rules.
-            </p>
-          </div>
-          <div className="p-6 bg-panel border border-panel-border rounded-2xl shadow-sm">
-            <span className={`text-xs font-bold ${cls.text} font-mono`}>Chapters 9 - 17</span>
-            <h4 className="text-sm font-bold text-white mt-1 mb-2">Advanced Modules & Buses</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Analyze task prioritization, DMA circular arrays, mutex priority inversion fixes, high-speed SPI/I2C wire buses, and dynamic object bindings.
-            </p>
-          </div>
-          <div className="p-6 bg-panel border border-panel-border rounded-2xl shadow-sm">
-            <span className={`text-xs font-bold ${cls.text} font-mono`}>Chapters 18 - 25</span>
-            <h4 className="text-sm font-bold text-white mt-1 mb-2">Enterprise Scaling & Debugging</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Implement stack overflows checking, true random seed entropy pools, thread-safe memory caches, low power sleep configurations, and HIL validation tests.
-            </p>
-          </div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <h3 className="text-lg font-bold font-heading text-white">
+            Complete Course Structure ({catalog.length} Chapters • {totalTopicsCount} Curated Topics)
+          </h3>
+          <span className="text-xs text-gray-400 font-mono">Click any chapter to jump to its first lesson</span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {catalog.map((chap) => (
+            <button
+              key={chap.id}
+              type="button"
+              onClick={() => {
+                setExpandedChapters((prev) => ({ ...prev, [chap.id]: true }));
+                setSelectedChapter(chap);
+                if (chap.topics[0]) setSelectedTopic(chap.topics[0]);
+                setActiveTab('theory');
+                document.getElementById('workspace-grid-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-left p-5 bg-panel border border-panel-border hover:border-gray-500 rounded-2xl shadow-sm transition-all cursor-pointer group"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className={`text-xs font-bold ${cls.text} font-mono`}>Chapter {chap.number}</span>
+                <span className="text-[10px] font-mono text-gray-400 bg-background/60 border border-panel-border/60 px-2 py-0.5 rounded">
+                  {chap.topics.length} {chap.topics.length === 1 ? 'Topic' : 'Topics'}
+                </span>
+              </div>
+              <h4 className="text-sm font-bold text-white group-hover:underline mt-1.5 mb-2">{chap.name}</h4>
+              <p className="text-xs text-gray-400 leading-relaxed">{chap.summary}</p>
+            </button>
+          ))}
         </div>
       </section>
     </div>

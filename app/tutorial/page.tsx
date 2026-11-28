@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { BookOpen, Cpu, Terminal, ArrowRight, Layers, HelpCircle, FileText, CheckCircle2 } from 'lucide-react';
 import { motion } from 'motion/react';
+import { getTrackCurriculumStats } from '@/lib/catalogGenerators';
 
 const tutorialTracks = [
   {
@@ -14,8 +15,8 @@ const tutorialTracks = [
     color: 'from-blue-500/20 to-indigo-500/5',
     borderColor: 'group-hover:border-blue-500/50',
     iconColor: 'text-blue-400',
-    stats: '1,025 Modules • Advanced',
-    topics: ['Task Creation & Prioritization', 'Binary & Counting Semaphores', 'Queue Management & ISRs', 'Mutexes & Priority Inversion']
+    level: 'Advanced',
+    topics: ['Deterministic Scheduling & Deadlines', 'Binary & Counting Semaphores', 'Thread-Safe Queue IPC & ISRs', 'Mutexes & Priority Inheritance']
   },
   {
     id: 'stm32',
@@ -26,7 +27,7 @@ const tutorialTracks = [
     color: 'from-emerald-500/20 to-teal-500/5',
     borderColor: 'group-hover:border-emerald-500/50',
     iconColor: 'text-emerald-400',
-    stats: '1,025 Modules • Intermediate',
+    level: 'Intermediate',
     topics: ['GPIO & External Interrupts (EXTI)', 'Timers, Counters & PWM Generation', 'ADC Conversion & DMA Channels', 'I2C, SPI & UART Protocols']
   },
   {
@@ -38,7 +39,7 @@ const tutorialTracks = [
     color: 'from-cyan-500/20 to-blue-500/5',
     borderColor: 'group-hover:border-cyan-500/50',
     iconColor: 'text-cyan-400',
-    stats: '1,025 Modules • Beginner',
+    level: 'Beginner',
     topics: ['Digital/Analog I/O & Interrupts', 'I2C/SPI Sensor Communication', 'Non-blocking Code with millis()', 'ESP32 Wi-Fi Web Servers']
   },
   {
@@ -50,20 +51,20 @@ const tutorialTracks = [
     color: 'from-rose-500/20 to-red-500/5',
     borderColor: 'group-hover:border-rose-500/50',
     iconColor: 'text-rose-400',
-    stats: '1,025 Modules • All Levels',
-    topics: ['Headless OS Configuration', 'Python GPIO & PWM Interfacing', 'Pi Pico C/C++ SDK Setup', 'Dual-Core Programming']
+    level: 'All Levels',
+    topics: ['Headless OS & systemd Daemons', 'libgpiod, I2C & SPI Linux Buses', 'RP2040 Dual-Core & PIO Assembly', 'Ping-Pong DMA & MQTT/LWT']
   },
   {
     id: 'python',
     title: 'Python (Foundations to Automation)',
-    description: 'Master clean Python syntax, loops, data structures, list comprehensions, NumPy numerical analysis, and Matplotlib visualizations.',
+    description: 'Master CPython internals, reference counting, compact dicts, generators, decorators, asyncio event loops, and NumPy vectorization.',
     icon: Terminal,
     href: '/tutorial/python',
     color: 'from-amber-500/20 to-yellow-500/5',
     borderColor: 'group-hover:border-amber-500/50',
     iconColor: 'text-amber-400',
-    stats: '1,025 Modules • All Levels',
-    topics: ['Variables & Conditionals', 'Data Structures (Lists/Dicts)', 'Loops & Functions', 'NumPy Matrix Analysis', 'Matplotlib Plot Generation']
+    level: 'All Levels',
+    topics: ['CPython Bytecode & GC Internals', 'Compact Dicts, Lists & Deques', 'Generators, LEGB & Decorators', 'GIL, Asyncio & NumPy Vectorization']
   },
   {
     id: 'c',
@@ -74,20 +75,20 @@ const tutorialTracks = [
     color: 'from-indigo-500/20 to-purple-500/5',
     borderColor: 'group-hover:border-indigo-500/50',
     iconColor: 'text-indigo-400',
-    stats: '1,025 Modules • All Levels',
-    topics: ['Syntax, Pointers & Memory', 'Malloc, Free & Memory Leaks', 'Structures & Unions Alignment', 'C-Strings & Safe snprintf']
+    level: 'All Levels',
+    topics: ['4-Stage GCC Build & Bitmasks', 'Pointers, Array Decay & Heap', 'Struct Alignment & Endianness', 'Safe snprintf & Function Pointers']
   },
   {
     id: 'cpp',
     title: 'C++ Language (Modern OOP & Idioms)',
-    description: 'Deep dive into object-oriented concepts, RAII resource scopes, virtual tables (VTables), move semantics, smart pointers, lambdas, and template meta-programming.',
+    description: 'Deep dive into object-oriented concepts, RAII resource scopes, virtual tables (VTables), move semantics, smart pointers, lambdas, and templates.',
     icon: Terminal,
     href: '/tutorial/cpp',
     color: 'from-violet-500/20 to-fuchsia-500/5',
     borderColor: 'group-hover:border-violet-500/50',
     iconColor: 'text-violet-400',
-    stats: '1,025 Modules • All Levels',
-    topics: ['Classes, Objects & RAII Scopes', 'VTables & Late Polymorphism', 'Unique & Shared Smart Pointers', 'Template Metaprogramming & STL']
+    level: 'All Levels',
+    topics: ['RAII Scope Guards & Smart Pointers', 'Move Semantics & Rule of Five', 'VTables, STL & Templates', 'Threads, Condition Vars & Atomics']
   }
 ];
 
@@ -151,6 +152,7 @@ export default function TutorialPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {tutorialTracks.map((track, idx) => {
             const IconComponent = track.icon;
+            const { chapters, topics } = getTrackCurriculumStats(track.id);
             return (
               <motion.div
                 key={track.id}
@@ -169,7 +171,7 @@ export default function TutorialPage() {
                       <IconComponent className={`h-8 w-8 ${track.iconColor}`} />
                     </div>
                     <span className="text-xs font-semibold text-gray-400 bg-background/80 px-3.5 py-1.5 rounded-full border border-panel-border/40">
-                      {track.stats}
+                      {chapters} Chapters • {topics} Topics • {track.level}
                     </span>
                   </div>
 
