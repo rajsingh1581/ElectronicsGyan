@@ -1,0 +1,28 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" rx="22" fill="#0f172a" />
+  <defs>
+    <linearGradient id="iconShield" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="iconGold" x1="30" y1="30" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+    <linearGradient id="iconArrow" x1="30" y1="70" x2="80" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9ab91a" />
+      <stop offset="100%" stop-color="#bef264" />
+    </linearGradient>
+  </defs>
+  <path d="M 50 88 C 28 72 14 62 5 75 C 10 52 28 44 50 57" stroke="url(#iconShield)" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M 50 88 C 72 72 86 62 95 75 C 90 52 72 44 50 57" stroke="url(#iconShield)" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M 50 57 V 88" stroke="url(#iconShield)" stroke-width="3" stroke-linecap="round" />
+  <path d="M 50 12 L 82 34 L 82 66 L 50 58 L 18 66 L 18 34 Z" stroke="url(#iconShield)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+  <rect x="41" y="30" width="18" height="18" rx="3" fill="#0f172a" stroke="url(#iconGold)" stroke-width="2.5" />
+  <rect x="46" y="35" width="8" height="8" rx="1.5" fill="url(#iconGold)" />
+  <circle cx="16" cy="35" r="3.5" fill="#38bdf8" />
+  <circle cx="84" cy="35" r="3.5" fill="#fbbf24" />
+  <path d="M 32 64 L 72 24" stroke="url(#iconArrow)" stroke-width="5.5" stroke-linecap="round" fill="none" />
+  <path d="M 58 24 H 72 V 38" stroke="url(#iconArrow)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>

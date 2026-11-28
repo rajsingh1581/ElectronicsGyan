@@ -83,14 +83,6 @@ export default function ProjectSlideshow() {
           />
           {/* Gradient overlay for text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent" />
-          
-          {/* Logo on the right side */}
-          <div className="absolute top-6 right-6 sm:top-10 sm:right-10 z-20">
-            <div className="bg-black/40 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 shadow-2xl">
-              <Logo layout="horizontal" size="sm" className="hidden sm:flex" />
-              <Logo layout="icon" size="sm" className="flex sm:hidden" />
-            </div>
-          </div>
 
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10 flex flex-col items-start">
             <motion.span
@@ -112,6 +104,14 @@ export default function ProjectSlideshow() {
           </div>
         </motion.div>
       </AnimatePresence>
+
+      {/* Persistent Logo on the top-right corner of the showcase */}
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 pointer-events-none">
+        <div className="bg-slate-950/75 backdrop-blur-md px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl border border-white/15 shadow-2xl">
+          <Logo layout="horizontal" size="sm" className="hidden sm:flex" />
+          <Logo layout="icon" size="sm" className="flex sm:hidden" />
+        </div>
+      </div>
 
       {/* Navigation Buttons */}
       <button

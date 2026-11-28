@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Menu, X, ChevronDown, Cpu, BookOpen, Mail, Handshake, Home, LogOut, User as UserIcon, Terminal } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import Logo from '@/components/Logo';
@@ -66,14 +65,18 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-panel-border bg-background/80 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-50 w-full border-b border-panel-border bg-background/95 backdrop-blur-md">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-4">
           
-          {/* Logo */}
+          {/* Website Logo anchored in top-left corner */}
           <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="flex items-center group">
-              <Logo layout="horizontal" />
+            <Link
+              href="/"
+              aria-label="Electronics Gyan Home"
+              className="flex items-center group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              <Logo layout="horizontal" size="md" />
             </Link>
           </div>
 
